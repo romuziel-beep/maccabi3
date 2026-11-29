@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T03:47:03Z",
+  "updated": "2026-11-29T13:30:19Z",
   "source": "https://www.iva.org.il/league/?LeagueId=5f6cde&cYear=2027&stage=269&group=593",
   "league": "ליגת נערים ב' (U15)",
   "region": "מרכז ב'",
@@ -8,81 +8,81 @@
       "rank": 1,
       "team": "מ.ס. רמת אביב 2",
       "played": 2,
-      "wins": 2,
+      "wins": null,
       "losses": 0,
-      "diff": 4,
+      "diff": null,
       "points": 4
     },
     {
       "rank": 2,
       "team": "ק.ק. תל אביב 1",
       "played": 2,
-      "wins": 2,
+      "wins": null,
       "losses": 0,
-      "diff": 3,
+      "diff": null,
       "points": 4
     },
     {
       "rank": 3,
       "team": "מכבי תל אביב 4",
       "played": 2,
-      "wins": 1,
+      "wins": null,
       "losses": 1,
-      "diff": 1,
+      "diff": null,
       "points": 3
     },
     {
       "rank": 4,
       "team": "בליך עומרי ועידו רמת גן",
       "played": 2,
-      "wins": 1,
+      "wins": null,
       "losses": 1,
-      "diff": 1,
+      "diff": null,
       "points": 3
     },
     {
       "rank": 5,
       "team": "מכבי תל אביב 2",
       "played": 2,
-      "wins": 1,
+      "wins": null,
       "losses": 1,
-      "diff": 0,
+      "diff": null,
       "points": 3
     },
     {
       "rank": 6,
       "team": "הפועל גבעתיים",
       "played": 2,
-      "wins": 1,
+      "wins": null,
       "losses": 1,
-      "diff": 0,
+      "diff": null,
       "points": 3
     },
     {
       "rank": 7,
       "team": "מכבי תל אביב 3",
       "played": 2,
-      "wins": 1,
+      "wins": null,
       "losses": 1,
-      "diff": -1,
+      "diff": null,
       "points": 3
     },
     {
       "rank": 8,
       "team": "מ.כ. גני תקווה",
       "played": 2,
-      "wins": 0,
+      "wins": null,
       "losses": 2,
-      "diff": -4,
+      "diff": null,
       "points": 2
     },
     {
       "rank": 9,
       "team": "מכבי ראשון לציון",
       "played": 2,
-      "wins": 0,
+      "wins": null,
       "losses": 2,
-      "diff": -4,
+      "diff": null,
       "points": 2
     }
   ]
