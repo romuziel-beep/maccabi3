@@ -55,15 +55,15 @@
   },
   "bfaydY": {
     "first_seen": "2026-11-03T10:25:59Z",
-    "modified": "2026-11-18T20:39:42Z",
-    "seq": 2,
-    "sig": "15425a8769de61fd5946f9bbb753fca24604b550"
+    "modified": "2026-12-01T06:59:11Z",
+    "seq": 3,
+    "sig": "763e94ce9db82e9e51121edca70b211c0a481ee9"
   },
   "c1cydY": {
     "first_seen": "2026-11-03T10:25:59Z",
-    "modified": "2026-11-18T20:39:42Z",
-    "seq": 1,
-    "sig": "9ec949bc14b9867473bbf1b096ab011224e4e8ba"
+    "modified": "2026-12-01T06:59:11Z",
+    "seq": 2,
+    "sig": "b86459936eedd69fe4e6e564b9f27146d684b6ce"
   },
   "c3kydY": {
     "first_seen": "2026-11-03T10:25:59Z",
@@ -109,9 +109,9 @@
   },
   "day:bfaydY": {
     "first_seen": "2026-11-03T10:25:59Z",
-    "modified": "2026-11-18T20:39:42Z",
-    "seq": 2,
-    "sig": "dc34c2a97c0c9f41670a431657f92513152e0817"
+    "modified": "2026-12-01T06:59:11Z",
+    "seq": 3,
+    "sig": "670b2a5cb0c97ca246acb7495b7232ef028b51f1"
   },
   "day:da1ydX": {
     "first_seen": "2026-11-03T10:25:59Z",

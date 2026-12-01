@@ -44,16 +44,16 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:bfaydY@maccabi3.schedule
-DTSTAMP:20261118T203942Z
-LAST-MODIFIED:20261118T203942Z
-SEQUENCE:2
-DTSTART;TZID=Asia/Jerusalem:20261204T123000
-DTEND;TZID=Asia/Jerusalem:20261204T171500
-SUMMARY:מכבי 3: טורניר בית (13:30\, 16:00)
+DTSTAMP:20261201T065911Z
+LAST-MODIFIED:20261201T065911Z
+SEQUENCE:3
+DTSTART;TZID=Asia/Jerusalem:20261204T113000
+DTEND;TZID=Asia/Jerusalem:20261204T161500
+SUMMARY:מכבי 3: טורניר בית (12:30\, 15:00)
 LOCATION:יהודה מכבי תל אביב\, אנטיגונס 6\, תל אב
  יב
-DESCRIPTION:כינוס: 12:30\n13:30 נגד מ.כ. גני תקווה (מח
- זור 4)\n16:00 נגד הפועל גבעתיים (מחזור 4)\nהקבו
+DESCRIPTION:כינוס: 11:30\n12:30 נגד מ.כ. גני תקווה (מח
+ זור 4)\n15:00 נגד הפועל גבעתיים (מחזור 4)\nהקבו
  צות בטורניר: מכבי תל אביב 3\, מ.כ. גני תקווה
  \, הפועל גבעתיים\nאולם: יהודה מכבי תל אביב\
  nכתובת: אנטיגונס 6\, תל אביב\nWaze: https://waze.com/ul

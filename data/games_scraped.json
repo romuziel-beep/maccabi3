@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-30T15:40:10Z",
+  "scraped_at": "2026-12-01T06:59:06Z",
   "source": "https://www.iva.org.il/team/?TeamId=f0kjdu&cYear=2027",
   "games": [
     {
@@ -39,7 +39,7 @@
     {
       "id": "bfaydY",
       "date": "2026-12-04",
-      "time": "13:30",
+      "time": "12:30",
       "opponent": "מ.כ. גני תקווה",
       "home": true,
       "venue": "יהודה מכבי תל אביב",
@@ -51,7 +51,7 @@
     {
       "id": "c1cydY",
       "date": "2026-12-04",
-      "time": "16:00",
+      "time": "15:00",
       "opponent": "הפועל גבעתיים",
       "home": true,
       "venue": "יהודה מכבי תל אביב",
