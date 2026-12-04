@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T06:03:17Z",
+  "updated": "2026-12-04T14:59:45Z",
   "source": "https://www.iva.org.il/league/?LeagueId=5f6cde&cYear=2027&stage=269&group=593",
   "league": "ליגת נערים ב' (U15)",
   "region": "מרכז ב'",
@@ -7,38 +7,38 @@
     {
       "rank": 1,
       "team": "מ.ס. רמת אביב 2",
-      "played": 2,
+      "played": 4,
       "wins": null,
       "losses": 0,
       "diff": null,
-      "points": 4
+      "points": 8
     },
     {
       "rank": 2,
+      "team": "בליך עומרי ועידו רמת גן",
+      "played": 4,
+      "wins": null,
+      "losses": 2,
+      "diff": null,
+      "points": 6
+    },
+    {
+      "rank": 3,
+      "team": "מכבי תל אביב 4",
+      "played": 4,
+      "wins": null,
+      "losses": 3,
+      "diff": null,
+      "points": 5
+    },
+    {
+      "rank": 4,
       "team": "ק.ק. תל אביב 1",
       "played": 2,
       "wins": null,
       "losses": 0,
       "diff": null,
       "points": 4
-    },
-    {
-      "rank": 3,
-      "team": "מכבי תל אביב 4",
-      "played": 2,
-      "wins": null,
-      "losses": 1,
-      "diff": null,
-      "points": 3
-    },
-    {
-      "rank": 4,
-      "team": "בליך עומרי ועידו רמת גן",
-      "played": 2,
-      "wins": null,
-      "losses": 1,
-      "diff": null,
-      "points": 3
     },
     {
       "rank": 5,
