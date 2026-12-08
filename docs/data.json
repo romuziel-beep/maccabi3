@@ -6,7 +6,7 @@
   "standings": {
     "league": "ליגת נערים ב' (U15)",
     "region": "מרכז ב'",
-    "updated": "2026-12-08T05:07:54Z",
+    "updated": "2026-12-08T16:51:17Z",
     "rows": [
       {
         "rank": 1,
@@ -91,8 +91,8 @@
       }
     ]
   },
-  "checked_at": "2026-12-08T05:07:54Z",
-  "built_at": "2026-12-08T05:07:59Z",
+  "checked_at": "2026-12-08T16:51:17Z",
+  "built_at": "2026-12-08T16:51:26Z",
   "stale_hours": 36,
   "warn_after_hours": 6,
   "scrape": {
@@ -190,7 +190,7 @@
       "day_size": 2,
       "seq": 3,
       "modified": "2026-12-01T06:59:11Z",
-      "recently_changed": true
+      "recently_changed": false
     },
     {
       "id": "c1cydY",
@@ -217,7 +217,7 @@
       "day_size": 2,
       "seq": 2,
       "modified": "2026-12-01T06:59:11Z",
-      "recently_changed": true
+      "recently_changed": false
     },
     {
       "id": "31jydY",
@@ -591,7 +591,7 @@
       "status": "scheduled",
       "seq": 3,
       "modified": "2026-12-01T06:59:11Z",
-      "recently_changed": true
+      "recently_changed": false
     },
     {
       "key": "31jydY",
