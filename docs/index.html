@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מכבי 3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* עיצוב בסגנון iOS, מימין לשמאל: רקע מקובץ, כרטיסים לבנים בלי מסגרות, כותרת גדולה, בקר מקטעים שקוף שנדבק למעלה. כחול וצהוב של מכבי בכרטיס המשחק הקרוב. */
@@ -182,6 +187,22 @@ footer a{color:inherit}
 .btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 .toast{position:fixed;inset-inline:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;background:var(--toast);color:var(--toast-ink);border-radius:16px;padding:13px 18px;text-align:center;font-weight:600;z-index:5;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+/* המשחק הקרוב למעלה, טבלה בתחתית */
+.topbox{max-width:640px;margin:16px auto 0}
+.topbox .card{margin:0}
+.stbox{max-width:640px;margin:28px auto 0}
+@media (min-width:900px){.stbox{max-width:none}}
+/* תוצאות */
+.res{display:flex;justify-content:center;gap:3px;padding:3px 0}
+.res i,.form i,.legend i.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.res i.w,.form i.w,.legend i.dot.w{background:#30b14c}
+.res i.l,.form i.l,.legend i.dot.l{background:#e5484d}
+.res i.n{background:var(--line)}
+.form{display:inline-flex;gap:3px;margin-inline-start:8px;vertical-align:middle}
+.form i{width:8px;height:8px}
+.legend i.dot{width:9px;height:9px;border-radius:50%}
+/* החלקה בין חודשים */
+.cal-grid{touch-action:pan-y;-webkit-user-select:none;user-select:none;will-change:transform}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.icon-btn:active,.cal-day:active{transform:none}}
 @media (prefers-reduced-transparency:reduce){.tabs,.toast{-webkit-backdrop-filter:none;backdrop-filter:none}.tabs{background:var(--line)}}
 </style>
@@ -276,8 +297,18 @@ function toast(msg) {
 }
 
 /* ---------- רכיבי תצוגה: רשימה ---------- */
+const hasScore = g => !!(g.score && g.score.us != null && g.score.them != null);
+const resKind = g => hasScore(g) ? (g.score.us > g.score.them ? "w" : "l") : "n";
+function resultBadge(g) {
+  if (!hasScore(g)) return null;
+  const won = g.score.us > g.score.them;
+  return el("span", {class: "badge " + (won ? "win" : "loss")}, won ? "ניצחון " : "הפסד ", el("bdi", {dir: "ltr", text: `${g.score.us}:${g.score.them}`}));
+}
+
 function gameRow(g) {
   const badges = [];
+  const rb = resultBadge(g);
+  if (rb) badges.push(rb);
   if (g.status === "postponed") badges.push(el("span", {class: "badge bad", text: "נדחה"}));
   if (g.status === "cancelled") badges.push(el("span", {class: "badge bad", text: "בוטל"}));
   if (g.recently_changed && g.status === "scheduled") badges.push(el("span", {class: "badge warn", text: "עודכן לאחרונה"}));
@@ -348,7 +379,10 @@ function standingsCard(ctx) {
   const th = (t, cls) => el("th", {scope: "col", class: cls, text: t});
   const rows = s.rows.map((r, i) => el("tr", {class: r.team === me ? "mine" : null},
     el("td", {text: num(r.rank != null ? r.rank : i + 1)}),
-    el("td", {class: "tm", text: r.team}),
+    el("td", {class: "tm"}, r.team, r.team === me && ctx.form && ctx.form.length
+      ? el("span", {class: "form", role: "img", "aria-label": "תוצאות אחרונות: " + ctx.form.map(g => resKind(g) === "w" ? "ניצחון" : "הפסד").join(", ")},
+          ctx.form.map(g => el("i", {class: resKind(g)})))
+      : null),
     el("td", {text: num(r.played)}), el("td", {text: num(r.wins)}), el("td", {text: num(r.losses)}),
     el("td", {class: "dif", text: diff(r.diff)}), el("td", {class: "pts", text: num(r.points)})));
   const upd = Date.parse(s.updated);
@@ -413,11 +447,8 @@ function pastCard(past) {
   if (!past.length) return null;
   const rows = past.slice().reverse().map(g => {
     const sc = g.score;
-    let badge;
-    if (sc && sc.us != null && sc.them != null) {
-      const won = sc.us > sc.them;
-      badge = el("span", {class: "badge " + (won ? "win" : "loss")}, (won ? "ניצחון " : "הפסד ") , el("bdi", {dir: "ltr", text: `${sc.us}:${sc.them}`}));
-    } else {
+    let badge = resultBadge(g);
+    if (!badge) {
       badge = el("span", {class: "badge none", text: g.status !== "scheduled" ? (g.status === "postponed" ? "נדחה" : "בוטל") : "התוצאה עוד לא עודכנה"});
     }
     return el("div", {class: "pastrow"},
@@ -478,11 +509,17 @@ function calendarPane(ctx) {
     const labelH = hs.find(h => (date === h.start || dow === 0) && h.type !== "short_day");
     const aria = [F.long.format(noon(date)),
       ...ds.map(d => `${dayTitle(d, d.game_ids.length)}, כינוס ${d.gather}, משחקים ${d.start_time}${d.end_time !== d.start_time ? " עד " + d.end_time : ""}`),
+      ...ds.flatMap(d => dayGames(d).filter(hasScore).map(g => `${resKind(g) === "w" ? "ניצחון" : "הפסד"} ${g.score.us}:${g.score.them} נגד ${g.opponent}`)),
       ...hs.map(h => h.name)].filter(Boolean).join(". ");
     return el("button", {class: cls.join(" "), type: "button", "data-date": date, "aria-label": aria, "aria-pressed": date === selected ? "true" : "false",
         onclick: () => { selected = date; draw(date); }},
       el("span", {class: "num", text: String(Number(date.slice(8)))}),
-      ds.map(d => el("span", {class: "chip" + (d.home === false ? " away" : "") + (dayGames(d).length && dayGames(d).every(g => g.status !== "scheduled") ? " off" : "") + (dayGames(d).every(g => ctx.isPast(g)) ? " past" : ""), text: d.gather})),
+      ds.map(d => {
+        const gs = dayGames(d);
+        if (gs.length && gs.every(g => ctx.isPast(g)) && gs.some(hasScore))
+          return el("span", {class: "res"}, gs.map(g => el("i", {class: resKind(g)})));
+        return el("span", {class: "chip" + (d.home === false ? " away" : "") + (gs.length && gs.every(g => g.status !== "scheduled") ? " off" : "") + (gs.every(g => ctx.isPast(g)) ? " past" : ""), text: d.gather});
+      }),
       labelH ? el("span", {class: "hl", text: holLabel(labelH)}) : null);
   }
 
@@ -496,14 +533,71 @@ function calendarPane(ctx) {
     return out;
   }
 
-  function draw(focusDate) {
+  /* החלקה בין חודשים: עוקב אחרי האצבע 1:1, התנגדות גומי בקצוות, והמהירות בשחרור מחליטה אם לעבור.
+     מימין לשמאל: גרירה ימינה = החודש הבא (הזמן מתקדם שמאלה). */
+  const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rubber = (o, d) => (o * d * 0.55) / (d + 0.55 * Math.abs(o));
+  const project = v => (v / 1000) * 0.998 / (1 - 0.998); // v בפיקסלים לשנייה
+  function go(dir, fromSwipe) {
+    const nm = addMonth(month, dir);
+    if (nm < firstMonth || nm > lastMonth) return;
+    const grid = box.querySelector(".cal-grid");
+    const finish = () => { month = nm; draw(null, dir); };
+    if (!grid || reduce()) return finish();
+    const w = grid.clientWidth || 320;
+    grid.style.transition = `transform ${fromSwipe ? ".2s" : ".24s"} cubic-bezier(.3,.7,.4,1), opacity .2s ease`;
+    grid.style.transform = `translateX(${dir * w}px)`;
+    grid.style.opacity = "0.3";
+    setTimeout(finish, fromSwipe ? 180 : 200);
+  }
+  function attachSwipe(grid) {
+    let id = null, sx = 0, sy = 0, dx = 0, mode = null, hist = [], swallow = false;
+    const w = () => grid.clientWidth || 320;
+    const can = dir => { const nm = addMonth(month, dir); return nm >= firstMonth && nm <= lastMonth; };
+    grid.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      id = e.pointerId; sx = e.clientX; sy = e.clientY; dx = 0; mode = null; hist = [[e.timeStamp, e.clientX]];
+      grid.style.transition = "none";
+    });
+    grid.addEventListener("pointermove", e => {
+      if (e.pointerId !== id) return;
+      const mx = e.clientX - sx, my = e.clientY - sy;
+      if (!mode) {
+        if (Math.hypot(mx, my) < 10) return;
+        mode = Math.abs(mx) > Math.abs(my) * 1.2 ? "x" : "y";
+        if (mode === "y") { id = null; return; }
+        try { grid.setPointerCapture(id); } catch (_) {}
+      }
+      dx = can(mx > 0 ? 1 : -1) ? mx : rubber(mx, w());
+      hist.push([e.timeStamp, e.clientX]); if (hist.length > 6) hist.shift();
+      grid.style.transform = `translateX(${dx}px)`;
+    });
+    const end = e => {
+      if (e.pointerId !== id) return;
+      id = null;
+      if (mode !== "x") return;
+      swallow = true; setTimeout(() => { swallow = false; }, 350);
+      const [t0, x0] = hist[0], [t1, x1] = hist[hist.length - 1];
+      const v = t1 > t0 ? (x1 - x0) / (t1 - t0) * 1000 : 0;
+      const landing = dx + project(v);
+      const dir = landing > w() * 0.4 && can(1) ? 1 : landing < -w() * 0.4 && can(-1) ? -1 : 0;
+      if (dir) return go(dir, true);
+      grid.style.transition = reduce() ? "none" : "transform .35s cubic-bezier(.2,.9,.3,1)";
+      grid.style.transform = "";
+    };
+    grid.addEventListener("pointerup", end);
+    grid.addEventListener("pointercancel", end);
+    grid.addEventListener("click", e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
+
+  function draw(focusDate, enterDir) {
     const n = daysInMonth(month), lead = firstDow(month);
     const cells = [];
     for (let i = 0; i < lead; i++) cells.push(el("div", {class: "cal-day empty", "aria-hidden": "true"}));
     for (let d = 1; d <= n; d++) cells.push(cell(`${month}-${String(d).padStart(2, "0")}`, (lead + d - 1) % 7));
 
-    const prev = el("button", {class: "icon-btn", type: "button", "aria-label": "חודש קודם", disabled: month <= firstMonth, onclick: () => { month = addMonth(month, -1); draw(); }}, "→");
-    const next = el("button", {class: "icon-btn", type: "button", "aria-label": "חודש הבא", disabled: month >= lastMonth, onclick: () => { month = addMonth(month, 1); draw(); }}, "←");
+    const prev = el("button", {class: "icon-btn", type: "button", "aria-label": "חודש קודם", disabled: month <= firstMonth, onclick: () => go(-1)}, "→");
+    const next = el("button", {class: "icon-btn", type: "button", "aria-label": "חודש הבא", disabled: month >= lastMonth, onclick: () => go(1)}, "←");
     const jump = el("a", {class: "btn alt", href: "#subscribe", onclick: ev => {
       ev.preventDefault();
       const lay = document.querySelector(".layout"); if (lay) lay.dataset.view = "list";
@@ -516,9 +610,21 @@ function calendarPane(ctx) {
       el("div", {class: "cal-grid", role: "group", "aria-label": "לוח חודשי"}, WEEKDAYS.map(w => el("div", {class: "cal-wd", text: w})), cells),
       el("div", {class: "legend"},
         el("span", {}, el("i"), "טורניר בית (שעת כינוס)"), el("span", {}, el("i", {class: "away"}), "טורניר חוץ (שעת כינוס)"),
-        el("span", {}, el("i", {class: "h"}), "חופשה / אין לימודים"), el("span", {}, el("i", {class: "u"}), "לא ודאי")),
+        el("span", {}, el("i", {class: "h"}), "חופשה / אין לימודים"), el("span", {}, el("i", {class: "u"}), "לא ודאי"),
+        el("span", {}, el("i", {class: "dot w"}), el("i", {class: "dot l"}), "ניצחון / הפסד")),
       detail(),
       el("div", {class: "cal-tools"}, jump));
+    const grid = box.querySelector(".cal-grid");
+    attachSwipe(grid);
+    if (enterDir && !reduce()) {
+      grid.style.transition = "none";
+      grid.style.transform = `translateX(${-enterDir * grid.clientWidth * 0.35}px)`;
+      grid.style.opacity = "0.3";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        grid.style.transition = "transform .32s cubic-bezier(.2,.9,.3,1), opacity .2s ease";
+        grid.style.transform = ""; grid.style.opacity = "";
+      }));
+    }
     if (focusDate) { const b = box.querySelector(`[data-date="${focusDate}"]`); if (b) b.focus(); }
   }
   draw();
@@ -544,6 +650,7 @@ function render(data) {
   const dayGames = d => d.game_ids.map(id => byId.get(id)).filter(Boolean);
   const upcomingDays = days.filter(d => dayGames(d).some(g => !isPast(g)));
   const past = days.filter(d => !upcomingDays.includes(d)).flatMap(dayGames);
+  ctx.form = past.filter(hasScore).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(-5);
 
   let banner = null;
   const ageH = isNaN(checked) ? Infinity : (Date.now() - checked) / 36e5;
@@ -555,21 +662,22 @@ function render(data) {
   }
 
   const list = [];
+  let topBox = null;
   if (!upcomingDays.length) {
     list.push(el("p", {class: "empty", text: data.games.length ? "אין משחקים קרובים בלוז." : "עדיין לא פורסמו משחקים."}));
   } else {
-    let i = 0, lastMonth = "";
-    for (const d of upcomingDays) {
-      if (i > 0) {
-        const m = F.month.format(noon(d.date));
-        if (m !== lastMonth) { list.push(el("div", {class: "month", text: m})); lastMonth = m; }
-      } else lastMonth = F.month.format(noon(d.date));
-      list.push(dayCard(d, dayGames(d), ctx, i === 0, false));
-      i++;
+    const [first, ...rest] = upcomingDays;
+    topBox = el("div", {class: "topbox"}, dayCard(first, dayGames(first), ctx, true, false));
+    let lastMonth = "";
+    if (rest.length) list.push(el("h2", {text: "המשחקים הבאים"}));
+    for (const d of rest) {
+      const m = F.month.format(noon(d.date));
+      if (m !== lastMonth) { list.push(el("div", {class: "month", text: m})); lastMonth = m; }
+      list.push(dayCard(d, dayGames(d), ctx, false, false));
     }
   }
   const stCard = standingsCard(ctx);
-  const topBox = stCard ? el("div", {class: "topbox"}, stCard) : null;
+  const stBox = stCard ? el("div", {class: "stbox"}, stCard) : null;
   list.push(subscribeCard());
   const hol = holidaysCard(ctx);
   if (hol) { list.push(el("h2", {text: "חופשות משרד החינוך"})); list.push(hol); }
@@ -588,7 +696,7 @@ function render(data) {
     onclick: () => { layout.dataset.view = view; tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === view))); }}, label);
   const tabs = el("div", {class: "tabs", role: "tablist", "aria-label": "תצוגה"}, tabBtn("cal", "לוח שנה"), tabBtn("list", "רשימה"));
 
-  $app.replaceChildren(...[banner, topBox, tabs, layout, foot].filter(Boolean));
+  $app.replaceChildren(...[banner, topBox, tabs, layout, stBox, foot].filter(Boolean));
 }
 
 fetch("data.json?v=" + Date.now(), {cache: "no-store"})
