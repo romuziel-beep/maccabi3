@@ -6,93 +6,93 @@
   "standings": {
     "league": "ליגת נערים ב' (U15)",
     "region": "מרכז ב'",
-    "updated": "2026-12-14T05:43:46Z",
+    "updated": "2026-12-14T17:05:08Z",
     "rows": [
       {
         "rank": 1,
         "team": "מ.ס. רמת אביב 2",
         "played": 4,
-        "wins": null,
+        "wins": 4,
         "losses": 0,
-        "diff": null,
+        "diff": 8,
         "points": 8
       },
       {
         "rank": 2,
         "team": "בליך עומרי ועידו רמת גן",
         "played": 4,
-        "wins": null,
+        "wins": 2,
         "losses": 2,
-        "diff": null,
+        "diff": 1,
         "points": 6
       },
       {
         "rank": 3,
         "team": "מכבי תל אביב 4",
         "played": 4,
-        "wins": null,
+        "wins": 1,
         "losses": 3,
-        "diff": null,
+        "diff": -3,
         "points": 5
       },
       {
         "rank": 4,
         "team": "ק.ק. תל אביב 1",
         "played": 2,
-        "wins": null,
+        "wins": 2,
         "losses": 0,
-        "diff": null,
+        "diff": 3,
         "points": 4
       },
       {
         "rank": 5,
         "team": "מכבי תל אביב 2",
         "played": 2,
-        "wins": null,
+        "wins": 1,
         "losses": 1,
-        "diff": null,
+        "diff": 0,
         "points": 3
       },
       {
         "rank": 6,
         "team": "הפועל גבעתיים",
         "played": 2,
-        "wins": null,
+        "wins": 1,
         "losses": 1,
-        "diff": null,
+        "diff": 0,
         "points": 3
       },
       {
         "rank": 7,
         "team": "מכבי תל אביב 3",
         "played": 2,
-        "wins": null,
+        "wins": 1,
         "losses": 1,
-        "diff": null,
+        "diff": -1,
         "points": 3
       },
       {
         "rank": 8,
         "team": "מ.כ. גני תקווה",
         "played": 2,
-        "wins": null,
+        "wins": 0,
         "losses": 2,
-        "diff": null,
+        "diff": -4,
         "points": 2
       },
       {
         "rank": 9,
         "team": "מכבי ראשון לציון",
         "played": 2,
-        "wins": null,
+        "wins": 0,
         "losses": 2,
-        "diff": null,
+        "diff": -4,
         "points": 2
       }
     ]
   },
-  "checked_at": "2026-12-14T05:43:46Z",
-  "built_at": "2026-12-14T05:43:52Z",
+  "checked_at": "2026-12-14T17:05:08Z",
+  "built_at": "2026-12-14T17:05:13Z",
   "stale_hours": 36,
   "warn_after_hours": 6,
   "scrape": {
@@ -114,8 +114,10 @@
       "source_url": "https://www.iva.org.il/game-zone/?GameId=da1ydX",
       "result_text": "2-1",
       "score": {
-        "home": 2,
-        "away": 1
+        "host": 1,
+        "guest": 2,
+        "us": 2,
+        "them": 1
       },
       "origin": "scraped",
       "note": "",
@@ -146,8 +148,10 @@
       "source_url": "https://www.iva.org.il/game-zone/?GameId=f52ydX",
       "result_text": "2-0",
       "score": {
-        "home": 2,
-        "away": 0
+        "host": 0,
+        "guest": 2,
+        "us": 0,
+        "them": 2
       },
       "origin": "scraped",
       "note": "",

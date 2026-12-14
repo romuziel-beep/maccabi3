@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-14T05:43:46Z",
+  "scraped_at": "2026-12-14T17:05:08Z",
   "source": "https://www.iva.org.il/team/?TeamId=f0kjdu&cYear=2027",
   "games": [
     {
@@ -15,8 +15,10 @@
       "source_url": "https://www.iva.org.il/game-zone/?GameId=da1ydX",
       "result_text": "2-1",
       "score": {
-        "home": 2,
-        "away": 1
+        "host": 1,
+        "guest": 2,
+        "us": 2,
+        "them": 1
       }
     },
     {
@@ -32,8 +34,10 @@
       "source_url": "https://www.iva.org.il/game-zone/?GameId=f52ydX",
       "result_text": "2-0",
       "score": {
-        "home": 2,
-        "away": 0
+        "host": 0,
+        "guest": 2,
+        "us": 0,
+        "them": 2
       }
     },
     {
