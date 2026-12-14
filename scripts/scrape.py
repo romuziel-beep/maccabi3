@@ -40,6 +40,7 @@ STANDINGS_HEADERS = {
     "מקום": "rank", "קבוצה": "team", "נקודות": "points",
     "נצ'": "wins", "נצחונות": "wins", "הפ'": "losses", "הפסדים": "losses",
     "הפרש סטים": "diff", "הפרש": "diff", "משחקים": "played", "מש'": "played",
+    "ניצחונות": "wins", "מערכות זכות": "sets_for", "מערכות חובה": "sets_against",
 }
 
 
@@ -93,6 +94,9 @@ def parse_standings(html: str, team_full_name: str, league_name: str = "", sourc
             rec[field] = txt if field == "team" else _num(txt)
         if not rec.get("team"):
             continue
+        # מבנה הדף מ-12.2026: אין 'הפרש סטים', יש 'מערכות זכות' ו'מערכות חובה'.
+        if rec.get("diff") is None and rec.get("sets_for") is not None and rec.get("sets_against") is not None:
+            rec["diff"] = rec["sets_for"] - rec["sets_against"]
         if rec.get("played") is None and rec.get("wins") is not None and rec.get("losses") is not None:
             rec["played"] = rec["wins"] + rec["losses"]
         rows.append({k: rec.get(k) for k in ("rank", "team", "played", "wins", "losses", "diff", "points")})
@@ -192,7 +196,11 @@ def parse_games(html: str, team_full_name: str, source_url: str = "") -> list[di
             game["result_text"] = result_text
             sm = SCORE_RE.search(result_text)
             if sm:
-                game["score"] = {"home": int(sm.group(1)), "away": int(sm.group(2))}
+                # אומת מול דפי המשחק ב-14.12.2026: בעמודת התוצאה המספר הראשון הוא של האורחת
+                # והשני של המארחת ('2-1' כשהאורחת ניצחה 2:1).
+                guest, host = int(sm.group(1)), int(sm.group(2))
+                us, them = (host, guest) if is_home else (guest, host)
+                game["score"] = {"host": host, "guest": guest, "us": us, "them": them}
         games.append(game)
 
     if problems and not games:
