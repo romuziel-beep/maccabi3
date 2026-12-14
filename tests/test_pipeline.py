@@ -185,7 +185,8 @@ def main():
         html.write_text(fixture_html(extra_cell=lambda i: "3 - 1" if i == 0 else ("נדחה" if i == 1 else "")), encoding="utf-8")
         run(scrape)
         s = json.loads((proj / "data" / "games_scraped.json").read_text(encoding="utf-8"))["games"]
-        check(s[0].get("score") == {"home": 3, "away": 1}, "תוצאה בפורמט 'N - M' מפוענחת (fixture בלבד)")
+        sc = s[0].get("score") or {}
+        check(sc.get("guest") == 3 and sc.get("host") == 1 and sc.get("us") + sc.get("them") == 4, "תוצאה בפורמט 'אורחת - מארחת' מפוענחת (fixture בלבד)")
         check(s[1]["status"] == "postponed", "'נדחה' בשורה מזוהה כדחייה (fixture בלבד)")
 
         # 10. בדיקת בריאות
