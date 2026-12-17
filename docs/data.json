@@ -6,7 +6,7 @@
   "standings": {
     "league": "ליגת נערים ב' (U15)",
     "region": "מרכז ב'",
-    "updated": "2026-12-17T01:27:05Z",
+    "updated": "2026-12-17T08:34:02Z",
     "rows": [
       {
         "rank": 1,
@@ -91,8 +91,8 @@
       }
     ]
   },
-  "checked_at": "2026-12-17T01:27:05Z",
-  "built_at": "2026-12-17T01:27:11Z",
+  "checked_at": "2026-12-17T08:34:02Z",
+  "built_at": "2026-12-17T08:34:09Z",
   "stale_hours": 36,
   "warn_after_hours": 6,
   "scrape": {
