@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-25T10:45:22Z",
+  "scraped_at": "2026-12-25T17:50:10Z",
   "source": "https://www.iva.org.il/team/?TeamId=f0kjdu&cYear=2027",
   "games": [
     {
@@ -74,7 +74,14 @@
       "round": 7,
       "league": "ליגת נערים ב' (U15)",
       "status": "scheduled",
-      "source_url": "https://www.iva.org.il/game-zone/?GameId=31jydY"
+      "source_url": "https://www.iva.org.il/game-zone/?GameId=31jydY",
+      "result_text": "2-0",
+      "score": {
+        "host": 0,
+        "guest": 2,
+        "us": 2,
+        "them": 0
+      }
     },
     {
       "id": "c3kydY",
@@ -86,7 +93,14 @@
       "round": 7,
       "league": "ליגת נערים ב' (U15)",
       "status": "scheduled",
-      "source_url": "https://www.iva.org.il/game-zone/?GameId=c3kydY"
+      "source_url": "https://www.iva.org.il/game-zone/?GameId=c3kydY",
+      "result_text": "0-2",
+      "score": {
+        "host": 2,
+        "guest": 0,
+        "us": 2,
+        "them": 0
+      }
     },
     {
       "id": "5bvydY",
